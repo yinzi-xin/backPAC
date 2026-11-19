@@ -89,12 +89,13 @@ class MPLC(dl.OpticalLayer):
                 dtype=self.phase_screens.dtype,
             )
         else:
-            window = None
+            window = np.ones(
+                (self.wf_npixels, self.wf_npixels), dtype=self.phase_screens.dtype
+            )
 
         for i in range(self.num_planes):
-            if window is not None:
-                self.phase_screens[i] *= window
-            wavefront = dl.AberratedLayer(phase=self.phase_screens[i])(wavefront)
+            windowed_phase = self.phase_screens[i] * window
+            wavefront = dl.AberratedLayer(phase=windowed_phase)(wavefront)
             if i < self.num_planes - 1:
                 between_planes = dl.MFTPropagator(
                     [

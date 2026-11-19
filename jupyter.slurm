@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --partition=gpu-short
 #SBATCH --time=4:00:00
-#SBATCH --gres=gpu
+#SBATCH --gres=gpu:l4:2
 #SBATCH --output=logs/%x_%j.out
 
 unset XDG_RUNTIME_DIR

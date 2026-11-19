@@ -89,11 +89,11 @@ class MPLCSystem(zdx.Base):
         windowing_fwhm: float | None = None,
         telescope_modes: Array | None = None,
     ) -> None:
-        self.input_modes = np.asarray(input_modes, dtype=np.float32)
+        self.input_modes = np.asarray(input_modes, dtype=np.complex64)
         self.wf_npixels = input_modes.shape[
             1
         ]  # Assuming input_modes has shape (n_modes, wf_npixels, wf_npixels)
-        self.target_modes = np.asarray(target_modes, dtype=np.float32)
+        self.target_modes = np.asarray(target_modes, dtype=np.complex64)
         self.aperture_diameter = float(aperture_diameter)
         self.mplc_diameter = float(mplc_diameter)
         self.array_diameter = float(array_diameter)
@@ -105,7 +105,7 @@ class MPLCSystem(zdx.Base):
         self.wavelengths = np.asarray(wavelengths, dtype=np.float32)
         self.windowing_fwhm = windowing_fwhm
         self.telescope_modes = (
-            np.asarray(telescope_modes, dtype=np.float32)
+            np.asarray(telescope_modes, dtype=np.complex64)
             if telescope_modes is not None
             else None
         )
