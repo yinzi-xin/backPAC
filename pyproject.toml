@@ -12,6 +12,7 @@ dependencies = [
     "numpy",
     "optax",
     "scipy",
+    "astropy",
     "zodiax",
     "dlux",
     "tqdm>=4.70.0",
